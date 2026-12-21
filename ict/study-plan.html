@@ -5,7 +5,504 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>خطة توزيع المساقات — تكنولوجيا المعلومات والاتصالات</title>
 <meta name="description" content="خطة توزيع مساقات تخصص تكنولوجيا المعلومات والاتصالات على الفصول الدراسية، وفق الخطة المعتمدة.">
-<link rel="stylesheet" href="../assets/style.css">
+<style>
+<style>
+.plan{max-width:1040px;padding-left:28px;padding-right:28px}
+.year{margin:34px 0 12px;font-size:1.25rem}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.sem{display:flex;flex-direction:column;background:var(--surface);border-top:3px solid var(--accent);padding:12px 14px}
+.sem h4{margin:0 0 8px;font-family:'El Messiri',sans-serif;font-size:1.05rem}
+.sem table{width:100%;height:100%;border-collapse:collapse;font-size:.88rem}
+.sem th,.sem td{padding:8px 4px;border-bottom:1px solid var(--line-soft);text-align:center}
+.sem tr>:first-child{text-align:start}
+.sem thead th{color:var(--ink-soft);font-size:.76rem}
+.sem tbody th{font-weight:600}
+.sem tbody a{text-decoration:none}
+.sem tbody a:hover{color:var(--accent-2);text-decoration:underline}
+.sem small{display:block;color:var(--accent-2);font-weight:500;font-size:.72rem}
+.sem tfoot{font-weight:700}
+.sem tfoot th,.sem tfoot td{border-top:2px solid var(--line);border-bottom:0}
+.total{margin:14px 0 0}
+@media (max-width:760px){.pair{grid-template-columns:1fr}}
+</style>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=El+Messiri:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap');
+
+:root{
+  --bg: #EDE7DA;
+  --surface: #F6F3EA;
+  --ink: #1F3A3D;
+  --ink-soft: #45605F;
+  --accent: #B08D3E;
+  --accent-2: #8C5A3C;
+  --line: rgba(31,58,61,.22);
+  --line-soft: rgba(31,58,61,.12);
+  --max: 920px;
+}
+
+*{ box-sizing: border-box; }
+html{ scroll-behavior: smooth; }
+
+body{
+  margin:0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: 'IBM Plex Sans Arabic', 'Tahoma', sans-serif;
+  line-height: 1.8;
+  font-size: 17px;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,h2,h3,.brand{
+  font-family: 'El Messiri', 'IBM Plex Sans Arabic', sans-serif;
+  font-weight: 700;
+  color: var(--ink);
+  margin: 0;
+}
+
+a{ color: inherit; }
+
+img{ max-width:100%; display:block; }
+
+:focus-visible{
+  outline: 2px solid var(--accent-2);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce){
+  html{ scroll-behavior: auto; }
+  *{ animation: none !important; transition: none !important; }
+}
+
+.wrap{
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 0 28px;
+}
+
+/* ---------- Header ---------- */
+.site-header{
+  padding: 26px 0 22px;
+  border-bottom: 1px solid var(--line-soft);
+}
+.site-header .wrap{
+  display:flex;
+  align-items:center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+  max-width: 1040px;
+}
+.brand{
+  font-size: 1.15rem;
+  text-decoration:none;
+  display:flex;
+  flex-direction:column;
+  gap: 2px;
+}
+.brand small{
+  font-family:'IBM Plex Sans Arabic', sans-serif;
+  font-weight:500;
+  font-size: .68rem;
+  color: var(--ink-soft);
+  letter-spacing: .02em;
+}
+nav.main-nav ul{
+  list-style:none;
+  display:flex;
+  gap: 26px;
+  margin:0;
+  padding:0;
+  flex-wrap: wrap;
+}
+nav.main-nav a{
+  text-decoration:none;
+  font-size: .95rem;
+  font-weight: 500;
+  color: var(--ink-soft);
+  padding-bottom: 3px;
+  border-bottom: 2px solid transparent;
+  transition: color .15s, border-color .15s;
+}
+nav.main-nav a:hover,
+nav.main-nav a.active{
+  color: var(--ink);
+  border-color: var(--accent);
+}
+
+/* ---------- Hero ---------- */
+.hero{
+  padding: 64px 0 40px;
+  max-width: 1040px;
+  margin: 0 auto;
+}
+.hero .wrap{
+  display:grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 40px;
+  align-items:center;
+  max-width: none;
+  padding: 0 28px;
+}
+.hero-copy .eyebrow{
+  color: var(--accent-2);
+  font-weight: 600;
+  font-size: .9rem;
+  margin: 0 0 10px;
+}
+.hero-copy h1{
+  font-size: clamp(2rem, 4vw, 2.9rem);
+  line-height: 1.3;
+  max-width: 15ch;
+}
+.hero-copy p{
+  color: var(--ink-soft);
+  max-width: 46ch;
+  margin-top: 16px;
+  font-size: 1.02rem;
+}
+.hero-trace{
+  width: 100%;
+  height: auto;
+}
+
+@media (max-width: 760px){
+  .hero .wrap{ grid-template-columns: 1fr; }
+  .hero-trace{ order: -1; max-width: 260px; margin: 0 auto; }
+}
+
+/* ---------- Section headings ---------- */
+.section{ padding: 46px 0; }
+.section-head{
+  display:flex;
+  align-items: baseline;
+  gap: 14px;
+  margin-bottom: 26px;
+}
+.section-head h2{
+  font-size: 1.5rem;
+}
+.section-head .rule{
+  flex:1;
+  height:1px;
+  background: var(--line);
+}
+.section p.lede{
+  color: var(--ink-soft);
+  max-width: 62ch;
+}
+
+/* ---------- About stats ---------- */
+.stat-row{
+  display:flex;
+  gap: 40px;
+  margin-top: 30px;
+  flex-wrap: wrap;
+}
+.stat-row .stat{
+  display:flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.stat .num{
+  font-family:'El Messiri', sans-serif;
+  font-weight:700;
+  font-size: 2rem;
+  color: var(--accent-2);
+}
+.stat .label{
+  color: var(--ink-soft);
+  font-size: .88rem;
+}
+
+/* ---------- Specialty spine (signature element) ---------- */
+.spine{
+  position: relative;
+  margin-top: 8px;
+}
+.spine::before{
+  content:"";
+  position:absolute;
+  top: 14px;
+  bottom: 14px;
+  right: 5px;
+  width: 1.5px;
+  background: linear-gradient(var(--accent), var(--line));
+}
+.spine-item{
+  position:relative;
+  display:grid;
+  grid-template-columns: 1fr auto;
+  align-items:start;
+  gap: 18px;
+  padding: 18px 0 18px 0;
+  padding-right: 34px;
+  border-bottom: 1px solid var(--line-soft);
+  text-decoration:none;
+  color: var(--ink);
+}
+.spine-item:last-child{ border-bottom:none; }
+.spine-item::before{
+  content:"";
+  position:absolute;
+  right: 0;
+  top: 26px;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--surface);
+  border: 2px solid var(--accent);
+  transition: background .15s;
+}
+.spine-item:hover::before,
+.spine-item:focus-visible::before{
+  background: var(--accent);
+}
+.spine-item .code{
+  font-family:'El Messiri', sans-serif;
+  font-size: .78rem;
+  color: var(--accent-2);
+  font-weight:600;
+  display:block;
+  margin-bottom: 3px;
+}
+.spine-item h3{
+  font-size: 1.15rem;
+  font-weight: 600;
+}
+.spine-item p{
+  color: var(--ink-soft);
+  margin: 8px 0 0;
+  max-width: 56ch;
+  font-size: .95rem;
+}
+.spine-item .go{
+  align-self:center;
+  color: var(--accent-2);
+  font-size: .9rem;
+  white-space:nowrap;
+  padding-top: 2px;
+}
+
+@media (max-width: 600px){
+  .spine-item{ grid-template-columns: 1fr; }
+  .spine-item .go{ display:none; }
+}
+
+/* ---------- Specialty page hero ---------- */
+.spec-hero{
+  padding: 54px 0 20px;
+}
+.spec-hero .eyebrow{
+  color: var(--accent-2);
+  font-weight:600;
+  font-size:.9rem;
+}
+.spec-hero h1{
+  font-size: clamp(1.8rem, 4vw, 2.5rem);
+  margin-top: 10px;
+  max-width: 20ch;
+}
+.spec-hero p.tagline{
+  color: var(--ink-soft);
+  margin-top: 14px;
+  max-width: 58ch;
+  font-size: 1.05rem;
+}
+
+.mini-divider{
+  display:flex;
+  align-items:center;
+  gap: 10px;
+  margin: 6px 0 24px;
+}
+.mini-divider .dot{
+  width:8px; height:8px; border-radius:50%;
+  background: var(--accent);
+  flex-shrink:0;
+}
+.mini-divider .line{
+  height:1px;
+  flex:1;
+  background: var(--line);
+}
+
+.plain-list{
+  list-style:none;
+  margin:0; padding:0;
+  display:grid;
+  gap: 14px;
+}
+.plain-list li{
+  position:relative;
+  padding-right: 20px;
+  color: var(--ink-soft);
+}
+.plain-list li::before{
+  content:"";
+  position:absolute;
+  right:0; top:.65em;
+  width:7px; height:7px;
+  background: var(--accent-2);
+}
+.plain-list strong{
+  color: var(--ink);
+  font-weight:600;
+}
+
+.back-link{
+  display:inline-block;
+  margin-top: 10px;
+  color: var(--accent-2);
+  font-weight:600;
+  text-decoration:none;
+  border-bottom: 1px solid transparent;
+}
+.back-link:hover{ border-color: var(--accent-2); }
+
+/* ---------- Breadcrumb ---------- */
+.breadcrumb{
+  padding-top: 22px;
+  font-size: .82rem;
+  color: var(--ink-soft);
+}
+.breadcrumb a{
+  color: var(--ink-soft);
+  text-decoration: none;
+}
+.breadcrumb a:hover{ color: var(--accent-2); }
+.breadcrumb .sep{ margin: 0 8px; color: var(--line); }
+.breadcrumb .current{ color: var(--ink); font-weight: 600; }
+
+/* ---------- Specialty sub-navigation ---------- */
+.subnav ul{
+  display:flex;
+  gap: 22px;
+  flex-wrap: wrap;
+  list-style: none;
+  margin: 0 0 8px;
+  padding: 0 0 16px;
+  border-bottom: 1px solid var(--line-soft);
+}
+.subnav a{
+  text-decoration:none;
+  font-size: .92rem;
+  font-weight: 500;
+  color: var(--ink-soft);
+  padding-bottom: 5px;
+  border-bottom: 2px solid transparent;
+  transition: color .15s, border-color .15s;
+}
+.subnav a:hover,
+.subnav a.active{
+  color: var(--ink);
+  border-color: var(--accent);
+}
+
+/* ---------- Course rows ---------- */
+.course-row{
+  display:flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line-soft);
+}
+.course-row:last-child{ border-bottom: none; }
+.course-row .name{ font-weight: 600; }
+.course-row .hours{
+  color: var(--ink-soft);
+  font-size: .85rem;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* ---------- Semester blocks (study plan) ---------- */
+.semester{
+  margin-bottom: 30px;
+}
+.semester h3{
+  font-size: 1.05rem;
+  margin-bottom: 6px;
+}
+.semester .semester-note{
+  color: var(--ink-soft);
+  font-size: .85rem;
+  margin-bottom: 10px;
+}
+
+/* ---------- Notice banner ---------- */
+.notice{
+  background: var(--surface);
+  border-right: 3px solid var(--accent);
+  padding: 14px 18px;
+  font-size: .92rem;
+  color: var(--ink-soft);
+  margin-bottom: 30px;
+  line-height: 1.75;
+}
+.notice strong{ color: var(--ink); }
+
+/* ---------- Placeholder table (lecturers) ---------- */
+.people-table{
+  width: 100%;
+  border-collapse: collapse;
+  font-size: .92rem;
+}
+.people-table th{
+  text-align: start;
+  color: var(--ink-soft);
+  font-weight: 600;
+  font-size: .8rem;
+  padding: 0 0 10px;
+  border-bottom: 1px solid var(--line);
+}
+.people-table td{
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line-soft);
+  color: var(--ink);
+}
+.people-table td.muted{ color: var(--ink-soft); }
+
+/* ---------- Footer ---------- */
+footer.site-footer{
+  border-top: 1px solid var(--line-soft);
+  margin-top: 40px;
+  padding: 26px 0 40px;
+}
+footer.site-footer .wrap{
+  display:flex;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap:wrap;
+  font-size: .85rem;
+  color: var(--ink-soft);
+}
+
+</style>
+</head>
+</style>
+<style>
+.plan{max-width:1040px;padding-left:28px;padding-right:28px}
+.year{margin:34px 0 12px;font-size:1.25rem}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.sem{display:flex;flex-direction:column;background:var(--surface);border-top:3px solid var(--accent);padding:12px 14px}
+.sem h4{margin:0 0 8px;font-family:'El Messiri',sans-serif;font-size:1.05rem}
+.sem table{width:100%;height:100%;border-collapse:collapse;font-size:.88rem}
+.sem th,.sem td{padding:8px 4px;border-bottom:1px solid var(--line-soft);text-align:center}
+.sem tr>:first-child{text-align:start}
+.sem thead th{color:var(--ink-soft);font-size:.76rem}
+.sem tbody th{font-weight:600}
+.sem tbody a{text-decoration:none}
+.sem tbody a:hover{color:var(--accent-2);text-decoration:underline}
+.sem small{display:block;color:var(--accent-2);font-weight:500;font-size:.72rem}
+.sem tfoot{font-weight:700}
+.sem tfoot th,.sem tfoot td{border-top:2px solid var(--line);border-bottom:0}
+.total{margin:14px 0 0}
+.sem{min-width:0}
+@media (max-width:760px){.plan{padding-left:12px;padding-right:12px}.pair{gap:8px}.sem{padding:8px 6px}.sem table{font-size:.76rem}.sem th,.sem td{padding:6px 2px}}
+@media (max-width:520px){.pair{grid-template-columns:1fr}}
+</style>
 </head>
 <body>
 
@@ -41,13 +538,13 @@
 <span class="current">خطة توزيع المساقات على الفصول</span>
 </div>
 
-<section class="section wrap">
+<section class="section wrap plan">
 
 <nav class="subnav wrap" aria-label="أقسام التخصص">
 <ul>
 <li><a href="about.html">نبذة عن التخصص</a></li>
 <li><a href="courses.html">المساقات</a></li>
-<li><a href="course-descriptions.html">توصيف المساقات</a></li>
+<li><a href="course-descriptions.html">توصيف المساقات</a></li><li><a href="course-outlines.html">الخطط التفصيلية للمساقات</a></li>
 <li><a href="study-plan.html" class="active">خطة توزيع المساقات على الفصول</a></li>
 <li><a href="programs.html">البرامج المقترحة للتخصص</a></li>
 <li><a href="lecturers.html">المحاضرون في التخصص</a></li>
@@ -57,58 +554,53 @@
 <h2>خطة توزيع المساقات على الفصول</h2>
 <p class="lede" style="margin-top:10px">توزيع مساقات التخصص ومتطلبات الكلية والجامعة العامة على أربعة فصول دراسية (سنتان)، وفق الخطة الدراسية المعتمدة لتخصص تكنولوجيا المعلومات والاتصالات.</p>
 
-<h3 style="margin-top:34px">المستوى الأول — الفصل الأول</h3>
-<ul class="course-list" style="list-style:none;padding:0;margin-top:18px">
-<li style="padding:10px 0;border-top:1px solid #e3e3e3" id="ACC1216"><a href="course-descriptions.html#ACC1216">اللغة الانجليزية</a><span class="hours"> 2 ساعة · ACC1216</span> <a class="quick-links" href="courses.html#ACC1216" style="font-size:0.85em">→ في قائمة المساقات</a></li>
-<li style="padding:10px 0;border-top:1px solid #e3e3e3" id="CMP1301"><a href="course-descriptions.html#CMP1301">مبادئ البرمجة</a><span class="hours"> 3 ساعة · CMP1301</span> <a class="quick-links" href="courses.html#CMP1301" style="font-size:0.85em">→ في قائمة المساقات</a></li>
-<li style="padding:10px 0;border-top:1px solid #e3e3e3" id="CMP1305"><a href="course-descriptions.html#CMP1305">مبادئ قواعد البيانات</a><span class="hours"> 3 ساعة · CMP1305</span> <a class="quick-links" href="courses.html#CMP1305" style="font-size:0.85em">→ في قائمة المساقات</a></li>
-<li style="padding:10px 0;border-top:1px solid #e3e3e3" id="CMP2211"><a href="course-descriptions.html#CMP2211">تصميم صفحات الانترنت</a><span class="hours"> 2 ساعة · CMP2211</span> <a class="quick-links" href="courses.html#CMP2211" style="font-size:0.85em">→ في قائمة المساقات</a></li>
-<li style="padding:10px 0;border-top:1px solid #e3e3e3" id="CMP1303"><a href="course-descriptions.html#CMP1303">مبادئ نظم التشغيل</a><span class="hours"> 3 ساعة · CMP1303</span> <a class="quick-links" href="courses.html#CMP1303" style="font-size:0.85em">→ في قائمة المساقات</a></li>
-<li style="padding:10px 0;border-top:1px solid #e3e3e3" id="ICT1218"><a href="course-descriptions.html#ICT1218">صيانة الحاسب الآلي</a><span class="hours"> 2 ساعة · ICT1218</span> <a class="quick-links" href="courses.html#ICT1218" style="font-size:0.85em">→ في قائمة المساقات</a></li>
-<li style="padding:10px 0;border-top:1px solid #e3e3e3;border-bottom:1px solid #e3e3e3" id="CMP1302"><a href="course-descriptions.html#CMP1302">مبادئ الشبكات</a><span class="hours"> 3 ساعة · CMP1302</span> <a class="quick-links" href="courses.html#CMP1302" style="font-size:0.85em">→ في قائمة المساقات</a></li>
-</ul>
-<p style="margin-top:14px"><strong>إجمالي ساعات الفصل: 18 ساعة.</strong></p>
-
-<h3 style="margin-top:40px">المستوى الأول — الفصل الثاني</h3>
-<ul class="course-list" style="list-style:none;padding:0;margin-top:18px">
-<li style="padding:10px 0;border-top:1px solid #e3e3e3" id="ACC1217"><a href="course-descriptions.html#ACC1217">القرآن الكريم</a><span class="hours"> 2 ساعة · ACC1217</span> <a class="quick-links" href="courses.html#ACC1217" style="font-size:0.85em">→ في قائمة المساقات</a></li>
-<li style="padding:10px 0;border-top:1px solid #e3e3e3" id="ACC1213"><a href="course-descriptions.html#ACC1213">اللغة العربية</a><span class="hours"> 2 ساعة · ACC1213</span> <a class="quick-links" href="courses.html#ACC1213" style="font-size:0.85em">→ في قائمة المساقات</a></li>
-<li style="padding:10px 0;border-top:1px solid #e3e3e3" id="MNG2200"><a href="course-descriptions.html#MNG2200">ريادة الأعمال</a><span class="hours"> 2 ساعة · MNG2200</span> <a class="quick-links" href="courses.html#MNG2200" style="font-size:0.85em">→ في قائمة المساقات</a></li>
-<li style="padding:10px 0;border-top:1px solid #e3e3e3" id="CMP1200"><a href="course-descriptions.html#CMP1200">المهارات الرقمية</a><span class="hours"> 2 ساعة · CMP1200</span> <a class="quick-links" href="courses.html#CMP1200" style="font-size:0.85em">→ في قائمة المساقات</a></li>
-<li style="padding:10px 0;border-top:1px solid #e3e3e3" id="ICT1313"><a href="course-descriptions.html#ICT1313">برمجة تطبيقات سطح المكتب</a><span class="hours"> 3 ساعة · ICT1313</span> <a class="quick-links" href="courses.html#ICT1313" style="font-size:0.85em">→ في قائمة المساقات</a></li>
-<li style="padding:10px 0;border-top:1px solid #e3e3e3" id="CMP1321"><a href="course-descriptions.html#CMP1321">برمجة وتصميم مواقع الانترنت (1)</a><span class="hours"> 3 ساعة · CMP1321</span> <a class="quick-links" href="courses.html#CMP1321" style="font-size:0.85em">→ في قائمة المساقات</a></li>
-<li style="padding:10px 0;border-top:1px solid #e3e3e3" id="CMP1204"><a href="course-descriptions.html#CMP1204">مبادئ الاتصالات وتكنولوجيا المعلومات</a><span class="hours"> 2 ساعة · CMP1204</span> <a class="quick-links" href="courses.html#CMP1204" style="font-size:0.85em">→ في قائمة المساقات</a></li>
-<li style="padding:10px 0;border-top:1px solid #e3e3e3;border-bottom:1px solid #e3e3e3" id="CMP1206"><a href="course-descriptions.html#CMP1206">الوسائط المتعددة</a><span class="hours"> 2 ساعة · CMP1206</span> <a class="quick-links" href="courses.html#CMP1206" style="font-size:0.85em">→ في قائمة المساقات</a></li>
-</ul>
-<p style="margin-top:14px"><strong>إجمالي ساعات الفصل: 18 ساعة.</strong></p>
-
-<h3 style="margin-top:40px">المستوى الثاني — الفصل الأول</h3>
-<ul class="course-list" style="list-style:none;padding:0;margin-top:18px">
-<li style="padding:10px 0;border-top:1px solid #e3e3e3" id="HET2200"><a href="course-descriptions.html#HET2200">الصحة والغذاء</a><span class="hours"> 2 ساعة · HET2200</span> <a class="quick-links" href="courses.html#HET2200" style="font-size:0.85em">→ في قائمة المساقات</a></li>
-<li style="padding:10px 0;border-top:1px solid #e3e3e3" id="CMP1209"><a href="course-descriptions.html#CMP1209">أخلاقيات المهنة وبيئة العمل</a><span class="hours"> 2 ساعة · CMP1209</span> <a class="quick-links" href="courses.html#CMP1209" style="font-size:0.85em">→ في قائمة المساقات</a></li>
-<li style="padding:10px 0;border-top:1px solid #e3e3e3" id="CMP2322"><a href="course-descriptions.html#CMP2322">برمجة وتصميم مواقع الانترنت (2)</a><span class="hours"> 3 ساعة · CMP2322</span> <a class="quick-links" href="courses.html#CMP2322" style="font-size:0.85em">→ في قائمة المساقات</a></li>
-<li style="padding:10px 0;border-top:1px solid #e3e3e3" id="CMP2220"><a href="course-descriptions.html#CMP2220">تحليل الأنظمة وتصميمها</a><span class="hours"> 2 ساعة · CMP2220</span> <a class="quick-links" href="courses.html#CMP2220" style="font-size:0.85em">→ في قائمة المساقات</a></li>
-<li style="padding:10px 0;border-top:1px solid #e3e3e3" id="CMP2200"><a href="course-descriptions.html#CMP2200">تدريب ميداني</a><span class="hours"> 2 ساعة · CMP2200</span> <a class="quick-links" href="courses.html#CMP2200" style="font-size:0.85em">→ في قائمة المساقات</a></li>
-<li style="padding:10px 0;border-top:1px solid #e3e3e3" id="CMP2317"><a href="course-descriptions.html#CMP2317">نظم قواعد البيانات المتقدمة</a><span class="hours"> 3 ساعة · CMP2317</span> <a class="quick-links" href="courses.html#CMP2317" style="font-size:0.85em">→ في قائمة المساقات</a></li>
-<li style="padding:10px 0;border-top:1px solid #e3e3e3" id="ICT2231"><a href="course-descriptions.html#ICT2231">مشروع تكنولوجيا المعلومات والاتصالات</a><span class="hours"> 2 ساعة · ICT2231</span> <a class="quick-links" href="courses.html#ICT2231" style="font-size:0.85em">→ في قائمة المساقات</a></li>
-<li style="padding:10px 0;border-top:1px solid #e3e3e3;border-bottom:1px solid #e3e3e3" id="ACC2207"><a href="course-descriptions.html#ACC2207">مصطلحات تكنولوجية باللغة الإنجليزية</a><span class="hours"> 2 ساعة · ACC2207</span> <a class="quick-links" href="courses.html#ACC2207" style="font-size:0.85em">→ في قائمة المساقات</a></li>
-</ul>
-<p style="margin-top:14px"><strong>إجمالي ساعات الفصل: 18 ساعة.</strong></p>
-
-<h3 style="margin-top:40px">المستوى الثاني — الفصل الثاني</h3>
-<ul class="course-list" style="list-style:none;padding:0;margin-top:18px">
-<li style="padding:10px 0;border-top:1px solid #e3e3e3" id="ACC2218"><a href="course-descriptions.html#ACC2218">القضية الفلسطينية</a><span class="hours"> 2 ساعة · ACC2218</span> <a class="quick-links" href="courses.html#ACC2218" style="font-size:0.85em">→ في قائمة المساقات</a></li>
-<li style="padding:10px 0;border-top:1px solid #e3e3e3" id="ACC2212"><a href="course-descriptions.html#ACC2212">الثقافة الإسلامية</a><span class="hours"> 2 ساعة · ACC2212</span> <a class="quick-links" href="courses.html#ACC2212" style="font-size:0.85em">→ في قائمة المساقات</a></li>
-<li style="padding:10px 0;border-top:1px solid #e3e3e3" id="CMP2208"><a href="course-descriptions.html#CMP2208">العمل الحر وتطبيقاته</a><span class="hours"> 2 ساعة · CMP2208</span> <a class="quick-links" href="courses.html#CMP2208" style="font-size:0.85em">→ في قائمة المساقات</a></li>
-<li style="padding:10px 0;border-top:1px solid #e3e3e3" id="ICT2329"><a href="course-descriptions.html#ICT2329">برمجة وتصميم مواقع الانترنت (3)</a><span class="hours"> 3 ساعة · ICT2329</span> <a class="quick-links" href="courses.html#ICT2329" style="font-size:0.85em">→ في قائمة المساقات</a></li>
-<li style="padding:10px 0;border-top:1px solid #e3e3e3" id="ICT2322"><a href="course-descriptions.html#ICT2322">مشروع التخرج</a><span class="hours"> 3 ساعة · ICT2322</span> <a class="quick-links" href="courses.html#ICT2322" style="font-size:0.85em">→ في قائمة المساقات</a></li>
-<li style="padding:10px 0;border-top:1px solid #e3e3e3" id="CMP2321"><a href="course-descriptions.html#CMP2321">أمن وحماية البيانات</a><span class="hours"> 3 ساعة · CMP2321</span> <a class="quick-links" href="courses.html#CMP2321" style="font-size:0.85em">→ في قائمة المساقات</a></li>
-<li style="padding:10px 0;border-top:1px solid #e3e3e3;border-bottom:1px solid #e3e3e3" id="MNG2318"><a href="course-descriptions.html#MNG2318">التجارة الإلكترونية</a><span class="hours"> 3 ساعة · MNG2318</span> <a class="quick-links" href="courses.html#MNG2318" style="font-size:0.85em">→ في قائمة المساقات</a></li>
-</ul>
-<p style="margin-top:14px"><strong>إجمالي ساعات الفصل: 18 ساعة.</strong></p>
-
-<p style="margin-top:22px"><strong>إجمالي الساعات المعتمدة للبرنامج: 72 ساعة.</strong></p>
-
+<h3 class="year">السنة الأولى</h3>
+<div class="pair">
+<div class="sem"><h4>الفصل الأول</h4><table><thead><tr><th scope="col">المساق</th><th scope="col">معتمدة</th><th scope="col">نظري</th><th scope="col">عملي</th></tr></thead><tbody>
+<tr id="ACC1216"><th scope="row"><a href="course-descriptions.html#ACC1216">اللغة الانجليزية</a><small>ACC1216</small></th><td>2</td><td>2</td><td>0</td></tr>
+<tr id="CMP1301"><th scope="row"><a href="course-descriptions.html#CMP1301">مبادئ البرمجة</a><small>CMP1301</small></th><td>3</td><td>1</td><td>3</td></tr>
+<tr id="CMP1305"><th scope="row"><a href="course-descriptions.html#CMP1305">مبادئ قواعد البيانات</a><small>CMP1305</small></th><td>3</td><td>1</td><td>3</td></tr>
+<tr id="CMP2211"><th scope="row"><a href="course-descriptions.html#CMP2211">تصميم صفحات الانترنت</a><small>CMP2211</small></th><td>2</td><td>0</td><td>3</td></tr>
+<tr id="CMP1303"><th scope="row"><a href="course-descriptions.html#CMP1303">مبادئ نظم التشغيل</a><small>CMP1303</small></th><td>3</td><td>1</td><td>3</td></tr>
+<tr id="ICT1218"><th scope="row"><a href="course-descriptions.html#ICT1218">صيانة الحاسب الآلي</a><small>ICT1218</small></th><td>2</td><td>0</td><td>3</td></tr>
+<tr id="CMP1302"><th scope="row"><a href="course-descriptions.html#CMP1302">مبادئ الشبكات</a><small>CMP1302</small></th><td>3</td><td>1</td><td>3</td></tr>
+</tbody><tfoot><tr><th scope="row">المجموع</th><td>18</td><td>6</td><td>18</td></tr></tfoot></table></div>
+<div class="sem"><h4>الفصل الثاني</h4><table><thead><tr><th scope="col">المساق</th><th scope="col">معتمدة</th><th scope="col">نظري</th><th scope="col">عملي</th></tr></thead><tbody>
+<tr id="ACC1217"><th scope="row"><a href="course-descriptions.html#ACC1217">القرآن الكريم</a><small>ACC1217</small></th><td>2</td><td>2</td><td>0</td></tr>
+<tr id="ACC1213"><th scope="row"><a href="course-descriptions.html#ACC1213">اللغة العربية</a><small>ACC1213</small></th><td>2</td><td>2</td><td>0</td></tr>
+<tr id="MNG2200"><th scope="row"><a href="course-descriptions.html#MNG2200">ريادة الأعمال</a><small>MNG2200</small></th><td>2</td><td>2</td><td>0</td></tr>
+<tr id="CMP1200"><th scope="row"><a href="course-descriptions.html#CMP1200">المهارات الرقمية</a><small>CMP1200</small></th><td>2</td><td>1</td><td>1</td></tr>
+<tr id="ICT1313"><th scope="row"><a href="course-descriptions.html#ICT1313">برمجة تطبيقات سطح المكتب</a><small>ICT1313</small></th><td>3</td><td>1</td><td>3</td></tr>
+<tr id="CMP1321"><th scope="row"><a href="course-descriptions.html#CMP1321">برمجة وتصميم مواقع الانترنت (1)</a><small>CMP1321</small></th><td>3</td><td>1</td><td>3</td></tr>
+<tr id="CMP1204"><th scope="row"><a href="course-descriptions.html#CMP1204">مبادئ الاتصالات وتكنولوجيا المعلومات</a><small>CMP1204</small></th><td>2</td><td>2</td><td>0</td></tr>
+<tr id="CMP1206"><th scope="row"><a href="course-descriptions.html#CMP1206">الوسائط المتعددة</a><small>CMP1206</small></th><td>2</td><td>0</td><td>3</td></tr>
+</tbody><tfoot><tr><th scope="row">المجموع</th><td>18</td><td>11</td><td>10</td></tr></tfoot></table></div>
+</div>
+<p class="notice total"><strong>مجموع السنة الأولى:</strong> 36 ساعة معتمدة · نظري 17 · عملي 28</p>
+<h3 class="year">السنة الثانية</h3>
+<div class="pair">
+<div class="sem"><h4>الفصل الأول</h4><table><thead><tr><th scope="col">المساق</th><th scope="col">معتمدة</th><th scope="col">نظري</th><th scope="col">عملي</th></tr></thead><tbody>
+<tr id="HET2200"><th scope="row"><a href="course-descriptions.html#HET2200">الصحة والغذاء</a><small>HET2200</small></th><td>2</td><td>2</td><td>0</td></tr>
+<tr id="CMP1209"><th scope="row"><a href="course-descriptions.html#CMP1209">أخلاقيات المهنة وبيئة العمل</a><small>CMP1209</small></th><td>2</td><td>2</td><td>0</td></tr>
+<tr id="CMP2322"><th scope="row"><a href="course-descriptions.html#CMP2322">برمجة وتصميم مواقع الانترنت (2)</a><small>CMP2322</small></th><td>3</td><td>1</td><td>3</td></tr>
+<tr id="CMP2220"><th scope="row"><a href="course-descriptions.html#CMP2220">تحليل الأنظمة وتصميمها</a><small>CMP2220</small></th><td>2</td><td>2</td><td>0</td></tr>
+<tr id="CMP2200"><th scope="row"><a href="course-descriptions.html#CMP2200">تدريب ميداني</a><small>CMP2200</small></th><td>2</td><td>0</td><td>8</td></tr>
+<tr id="CMP2317"><th scope="row"><a href="course-descriptions.html#CMP2317">نظم قواعد البيانات المتقدمة</a><small>CMP2317</small></th><td>3</td><td>1</td><td>3</td></tr>
+<tr id="ICT2231"><th scope="row"><a href="course-descriptions.html#ICT2231">مشروع تكنولوجيا المعلومات والاتصالات</a><small>ICT2231</small></th><td>2</td><td>0</td><td>4</td></tr>
+<tr id="ACC2207"><th scope="row"><a href="course-descriptions.html#ACC2207">مصطلحات تكنولوجية باللغة الإنجليزية</a><small>ACC2207</small></th><td>2</td><td>2</td><td>0</td></tr>
+</tbody><tfoot><tr><th scope="row">المجموع</th><td>18</td><td>10</td><td>18</td></tr></tfoot></table></div>
+<div class="sem"><h4>الفصل الثاني</h4><table><thead><tr><th scope="col">المساق</th><th scope="col">معتمدة</th><th scope="col">نظري</th><th scope="col">عملي</th></tr></thead><tbody>
+<tr id="ACC2218"><th scope="row"><a href="course-descriptions.html#ACC2218">القضية الفلسطينية</a><small>ACC2218</small></th><td>2</td><td>2</td><td>0</td></tr>
+<tr id="ACC2212"><th scope="row"><a href="course-descriptions.html#ACC2212">الثقافة الإسلامية</a><small>ACC2212</small></th><td>2</td><td>2</td><td>0</td></tr>
+<tr id="CMP2208"><th scope="row"><a href="course-descriptions.html#CMP2208">العمل الحر وتطبيقاته</a><small>CMP2208</small></th><td>2</td><td>1</td><td>2</td></tr>
+<tr id="ICT2329"><th scope="row"><a href="course-descriptions.html#ICT2329">برمجة وتصميم مواقع الانترنت (3)</a><small>ICT2329</small></th><td>3</td><td>1</td><td>3</td></tr>
+<tr id="ICT2322"><th scope="row"><a href="course-descriptions.html#ICT2322">مشروع التخرج</a><small>ICT2322</small></th><td>3</td><td>0</td><td>6</td></tr>
+<tr id="CMP2321"><th scope="row"><a href="course-descriptions.html#CMP2321">أمن وحماية البيانات</a><small>CMP2321</small></th><td>3</td><td>1</td><td>3</td></tr>
+<tr id="MNG2318"><th scope="row"><a href="course-descriptions.html#MNG2318">التجارة الإلكترونية</a><small>MNG2318</small></th><td>3</td><td>3</td><td>0</td></tr>
+</tbody><tfoot><tr><th scope="row">المجموع</th><td>18</td><td>10</td><td>14</td></tr></tfoot></table></div>
+</div>
+<p class="notice total"><strong>مجموع السنة الثانية:</strong> 36 ساعة معتمدة · نظري 20 · عملي 32</p>
+<p class="notice total"><strong>إجمالي البرنامج:</strong> 72 ساعة معتمدة · نظري 37 · عملي 60</p>
 <a href="index.html" class="back-link">← العودة لصفحة التخصص</a>
 
 </section>
